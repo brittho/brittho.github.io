@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,186 +12,333 @@
             line-height: 1.7;
             color: #dedee3;
             background: #252733;
-            max-width: 850px;
-            margin: 60px auto;
+            max-width: 1050px;
+            margin: 70px auto;
             padding: 0 24px;
         }
-        
-        h1, h2 {
+
+        h1, h2, h3, strong {
             color: #f5f5f5;
         }
-        
+
         h1 {
             font-size: 30px;
-            margin-top: 0;
-            margin-bottom: 10px;
+            font-weight: 500;
+            margin: 16px 0 4px;
         }
-        
+
         h2 {
-            font-size: 21px;
-            margin-top: 36px;
+            font-size: 25px;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 19px;
+            margin-top: 0;
             margin-bottom: 12px;
         }
-        
-        strong {
-            color: #f5f5f5;
-        }
-        
+
         a {
             color: #8dbcf2;
             text-decoration: none;
         }
-        
+
         a:hover {
             text-decoration: underline;
         }
-        
+
+        /* Introduction */
+
         .intro {
-            display: flex;
-            align-items: flex-start;
-            gap: 30px;
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            align-items: start;
+            gap: 50px;
         }
-        
+
+        /* Left profile column */
+
+        .profile {
+            text-align: center;
+        }
+
         .headshot {
-            width: 190px;
-            height: 190px;
+            width: 230px;
+            height: 230px;
             object-fit: cover;
             border-radius: 50%;
-            flex-shrink: 0;
         }
-        
+
+        .profile-name {
+            font-size: 30px;
+            font-weight: 500;
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        .profile-subtitle {
+            color: #b5b5bd;
+            font-size: 16px;
+            margin: 4px 0;
+        }
+
         .links {
-            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin-top: 20px;
+            font-size: 15px;
         }
-        
-        .links a {
-            margin-right: 16px;
+
+        /* Right biography column */
+
+        .biography h2 {
+            font-size: 30px;
+            font-weight: 500;
         }
-        
+
+        .biography p {
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        /* Research interests and education */
+
+        .academic-details {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .interests {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .interests li {
+            margin-bottom: 5px;
+        }
+
+        .education-item {
+            margin-bottom: 16px;
+        }
+
+        .education-detail {
+            color: #b5b5bd;
+            font-size: 0.95em;
+        }
+
+        /* Other sections */
+
+        section {
+            margin-top: 50px;
+        }
+
+        .project {
+            margin-bottom: 22px;
+        }
+
+        .project p {
+            margin-top: 4px;
+            margin-bottom: 0;
+        }
+
         footer {
             margin-top: 55px;
             font-size: 13px;
             color: #a0a0ab;
         }
-        
-        .education-item {
-            margin-bottom: 20px;
-        }
-        
-        .education-detail {
-            color: #b5b5bd;
-            font-size: 0.95em;
-        }
-        
-        @media (max-width: 600px) {
+
+        /* Mobile layout */
+
+        @media (max-width: 750px) {
             body {
-                margin: 30px auto;
+                margin: 35px auto;
+                padding: 0 24px;
             }
-        
+
             .intro {
-                flex-direction: column;
-                gap: 15px;
+                grid-template-columns: 1fr;
+                gap: 35px;
             }
-        
+
             .headshot {
-                width: 160px;
-                height: 160px;
+                width: 190px;
+                height: 190px;
+            }
+
+            .academic-details {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            section {
+                margin-top: 35px;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="intro">
-        <div>
-            <h1>Britt Ho</h1>
-            <p>
-                I'm interested in computer systems, especially
-                how software interacts with hardware and how
-                we can make programs run more efficiently.
-            </p>
-            <p>I also have a more project-focused website at <a href="https://brittanyho.com/">brittanyho.com</a>.</p>
-            <div class="links">
-                <a href="mailto:combrittho@gmail.com">Email</a>
-                <a href="https://github.com/brittho">GitHub</a>
-                <a href="https://scholar.google.com/citations?hl=en&amp;user=-UVLix8AAAAJ">Google Scholar</a>
-                <a href="cv.pdf">CV</a>
+
+    <main>
+
+        <div class="intro">
+
+            <!-- Left profile column -->
+
+            <div class="profile">
+
+                <img
+                    class="headshot"
+                    src="2026_headshot.jpg"
+                    alt="Photo of Britt Ho"
+                >
+
+                <h1 class="profile-name">Britt Ho</h1>
+
+                <div class="profile-subtitle">
+                    Computer Science Graduate
+                </div>
+
+                <div class="links">
+                    <a href="mailto:combrittho@gmail.com">Email</a>
+                    <a href="https://github.com/brittho">GitHub</a>
+                    <a href="https://scholar.google.com/citations?hl=en&amp;user=-UVLix8AAAAJ">Google Scholar</a>
+                    <a href="cv.pdf">CV</a>
+                </div>
+
             </div>
+
+            <!-- Right biography column -->
+
+            <div class="biography">
+
+                <h2>Hi, I'm Britt!</h2>
+
+                <p>
+                    I'm interested in computer systems, especially
+                    how software interacts with hardware and how
+                    we can make programs run more efficiently.
+                </p>
+
+                <p>
+                    During my internship at NVIDIA, I worked on benchmarking
+                    GPUs and deep learning workloads. That experience made
+                    me curious about how different software and hardware
+                    choices affect performance, and why some optimizations
+                    work better than others.
+                </p>
+
+                <p>
+                    More recently, I've been experimenting with TensorRT
+                    on NVIDIA Jetson, looking at how changes in neural
+                    network graphs can affect operator fusion and GPU
+                    execution. I enjoy digging into performance results
+                    and figuring out what's happening behind the scenes.
+                </p>
+
+                <p>
+                    I also have a more project-focused website at
+                    <a href="https://brittanyho.com/">brittanyho.com</a>.
+                </p>
+
+                <!-- Interests and education -->
+
+                <div class="academic-details">
+
+                    <div>
+                        <h3>Research Interests</h3>
+
+                        <ul class="interests">
+                            <li>Compilers</li>
+                            <li>GPU Performance</li>
+                            <li>Hardware-Software Co-Design</li>
+                            <li>Deep Learning Systems</li>
+                            <li>High-Performance Computing</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3>Education</h3>
+
+                        <div class="education-item">
+                            <strong>B.S. in Computer Science, 2024</strong>
+
+                            <div>University of the Pacific</div>
+
+                            <div class="education-detail">
+                                Minor in Data Science<br>
+                                Concentration in Graphics and Simulation<br>
+                                <em>Magna cum laude</em>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-    
-        <img
-            class="headshot"
-            src="2026_headshot.jpg"
-            alt="Photo of Britt Ho"
-        >
-    </div>
-    <h2>Education</h2>
 
-    <div class="education-item">
-        <strong>B.S. in Computer Science, 2024</strong>
-        <div>University of the Pacific</div>
-        <div class="education-detail">
-            Minor in Data Science<br>
-            Concentration in Graphics and Simulation<br>
-            <em>Magna cum laude</em>
-        </div>
-    </div>    
-    <h2>Research Interests</h2>
+        <!-- Selected research and projects -->
 
-    <p>
-        I'm particularly interested in compilers, GPU performance,
-        and hardware-software co-design for deep learning and
-        high-performance computing.
-    </p>
+        <section id="projects">
 
-    <p>
-        During my internship at NVIDIA, I worked on benchmarking
-        GPUs and deep learning workloads. That experience made
-        me curious about how different software and hardware
-        choices affect performance, and why some optimizations
-        work better than others.
-    </p>
+            <h2>Selected Research &amp; Projects</h2>
 
-    <p>
-        More recently, I've been experimenting with TensorRT
-        on NVIDIA Jetson, looking at how changes in neural
-        network graphs can affect operator fusion and GPU
-        execution. I enjoy digging into performance results
-        and figuring out what's happening behind the scenes.
-    </p>
+            <div class="project">
+                <strong>TensorRT Topology &amp; Fusion</strong>
 
-    <h2>Selected Research & Projects</h2>
+                <p>
+                    Exploring how neural network graph structure affects
+                    TensorRT optimization decisions and GPU performance.
+                </p>
+            </div>
 
-    <p>
-        <strong>TensorRT Topology & Fusion</strong><br>
-        Exploring how neural network graph structure affects
-        TensorRT optimization decisions and GPU performance.
-    </p>
+            <div class="project">
+                <strong>ChatReview</strong>
 
-    <p>
-        <strong>ChatReview</strong><br>
-        An NLP-based research project that uses language models
-        to analyze user reviews and generate useful feedback.
-    </p>
-    
-    <p>
-        <strong>Real-Time Monitoring System</strong><br>
-        Developed a real-time data monitoring and control
-        system at UIUC's Advanced Power Applications Lab.
-    </p>
+                <p>
+                    An NLP-based research project that uses language models
+                    to analyze user reviews and generate useful feedback.
+                </p>
+            </div>
 
-    <h2>A Little More About Me</h2>
+            <div class="project">
+                <strong>Real-Time Monitoring System</strong>
 
-    <p>
-        I enjoy learning how things work, especially when
-        the answer isn't immediately obvious. I like working
-        through problems, trying different approaches, and
-        learning from the results.
-    </p>
-    
+                <p>
+                    Developed a real-time data monitoring and control
+                    system at UIUC's Advanced Power Applications Lab.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Personal section -->
+
+        <section id="about">
+
+            <h2>A Little More About Me</h2>
+
+            <p>
+                I enjoy learning how things work, especially when
+                the answer isn't immediately obvious. I like working
+                through problems, trying different approaches, and
+                learning from the results.
+            </p>
+
+        </section>
+
+    </main>
+
     <footer>
-        © 2026 Britt Ho
+        &copy; 2026 Britt Ho
     </footer>
-    
+
 </body>
 </html>
